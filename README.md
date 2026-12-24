@@ -13,6 +13,10 @@ Your app decides which environment it is; the library only shows the color. No n
 
 ## Preview
 
+One glance tells you which environment you are on. The same screen in DEV, QA and PROD:
+
+![The same app in DEV, QA and PROD](./screenshots/environments.png)
+
 | Dot | Badge | Button |
 |:-:|:-:|:-:|
 | ![Dot](./screenshots/dot.png) | ![Badge](./screenshots/badge.png) | ![Button](./screenshots/button.png) |

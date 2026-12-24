@@ -13,6 +13,10 @@ Tu app decide qué ambiente es; la librería solo muestra el color. Sin dependen
 
 ## Vista previa
 
+De un vistazo sabes en qué ambiente estás. La misma pantalla en DEV, QA y PROD:
+
+![La misma app en DEV, QA y PROD](./screenshots/environments.png)
+
 | Punto | Etiqueta | Botón |
 |:-:|:-:|:-:|
 | ![Punto](./screenshots/dot.png) | ![Etiqueta](./screenshots/badge.png) | ![Botón](./screenshots/button.png) |

@@ -1,6 +1,6 @@
 {
   "name": "@elberpg/ex-env-beacon",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Shows which environment your app is running in: a dot, a badge or a draggable button with a modal. For Expo and React Native, no native dependencies.",
   "main": "./lib/index.cjs",
   "module": "./lib/index.mjs",

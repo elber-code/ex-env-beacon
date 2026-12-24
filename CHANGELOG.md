@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.1
+
+- Docs: new screenshots that show what the library is for. No code changes.
+
 ## 1.0.0
 
 - First release: `<EnvBeacon />` with `dot`, `badge` and draggable `button` variants.

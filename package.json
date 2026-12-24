@@ -1,7 +1,7 @@
 {
-  "name": "@elberpg/ex-dev-badge",
+  "name": "@elberpg/ex-env-beacon",
   "version": "1.0.0",
-  "description": "Floating environment badge for React Native / Expo — shows a dot in dev/qa/staging with a tap-to-inspect modal",
+  "description": "A pulsing dot that tells you which environment your app is running in. Tap it for details. For Expo and React Native, no native dependencies.",
   "main": "./src/index.ts",
   "module": "./src/index.ts",
   "types": "./src/index.ts",
@@ -23,21 +23,25 @@
   "keywords": [
     "react-native",
     "expo",
+    "environment",
+    "env",
+    "beacon",
+    "indicator",
     "dev",
+    "staging",
     "debug",
     "badge",
-    "environment",
     "overlay"
   ],
   "author": "elberpg",
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/elber-code/ex-dev-badge.git"
+    "url": "https://github.com/elber-code/ex-env-beacon.git"
   },
-  "homepage": "https://github.com/elber-code/ex-dev-badge#readme",
+  "homepage": "https://github.com/elber-code/ex-env-beacon#readme",
   "bugs": {
-    "url": "https://github.com/elber-code/ex-dev-badge/issues"
+    "url": "https://github.com/elber-code/ex-env-beacon/issues"
   },
   "peerDependencies": {
     "react": "*",

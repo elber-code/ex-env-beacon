@@ -7,12 +7,12 @@ import {
   Text,
   View,
 } from 'react-native';
-import { ExDevBadge } from './badge';
-import { BadgeConfig, BadgePosition } from './types';
+import { ExEnvBeacon } from './beacon';
+import { BeaconConfig, BeaconPosition } from './types';
 
 // ── Position helpers ──────────────────────────────────────────────────────────
 
-function positionStyle(position: BadgePosition) {
+function positionStyle(position: BeaconPosition) {
   switch (position) {
     case 'top-left':     return { top: 56, left: 16 };
     case 'bottom-right': return { bottom: 56, right: 16 };
@@ -57,16 +57,16 @@ function PulseDot({ color, pulse }: { color: string; pulse: boolean }) {
 
 // ── Modal ─────────────────────────────────────────────────────────────────────
 
-function BadgeModal({
+function BeaconModal({
   config,
   visible,
   onClose,
 }: {
-  config: BadgeConfig;
+  config: BeaconConfig;
   visible: boolean;
   onClose: () => void;
 }) {
-  const customBody = ExDevBadge.bodyInfo?.(config.color, config.text);
+  const customBody = ExEnvBeacon.bodyInfo?.(config.color, config.text);
 
   return (
     <Modal transparent animationType="fade" visible={visible} onRequestClose={onClose}>
@@ -90,7 +90,7 @@ function BadgeModal({
                 </Text>
                 .{'\n\n'}
                 Usa{' '}
-                <Text style={s.code}>ExDevBadge.bodyInfo</Text>
+                <Text style={s.code}>ExEnvBeacon.bodyInfo</Text>
                 {' '}para mostrar información personalizada aquí.
               </Text>
             )}
@@ -109,30 +109,30 @@ function BadgeModal({
   );
 }
 
-// ── DevBadge (main export) ────────────────────────────────────────────────────
+// ── EnvBeacon (main export) ────────────────────────────────────────────────────
 
 /**
  * Place once at the root of your app (outside any ScrollView).
- * Renders nothing until ExDevBadge.set() is called.
+ * Renders nothing until ExEnvBeacon.set() is called.
  *
  * @example
  * // App.tsx
- * ExDevBadge.set({ color: '#f59e0b', text: 'DEV' });
+ * ExEnvBeacon.set({ color: '#f59e0b', text: 'DEV' });
  *
  * return (
  *   <>
  *     <Stack />
- *     <DevBadge />
+ *     <EnvBeacon />
  *   </>
  * );
  */
-export function DevBadge() {
-  const [config, setConfig] = useState<BadgeConfig | null>(null);
+export function EnvBeacon() {
+  const [config, setConfig] = useState<BeaconConfig | null>(null);
   const [modalOpen, setModalOpen] = useState(false);
 
   useEffect(() => {
-    ExDevBadge._subscribe(setConfig);
-    return () => ExDevBadge._unsubscribe();
+    ExEnvBeacon._subscribe(setConfig);
+    return () => ExEnvBeacon._unsubscribe();
   }, []);
 
   const handlePress = useCallback(() => setModalOpen(true), []);
@@ -152,7 +152,7 @@ export function DevBadge() {
         <Text style={[s.floatingLabel, { color: config.color }]}>{config.text}</Text>
       </Pressable>
 
-      <BadgeModal
+      <BeaconModal
         config={config}
         visible={modalOpen}
         onClose={() => setModalOpen(false)}

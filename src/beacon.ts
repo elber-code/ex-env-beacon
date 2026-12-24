@@ -1,37 +1,37 @@
-import { BadgeConfig, BodyInfoFn } from './types';
+import { BeaconConfig, BodyInfoFn } from './types';
 
-type Listener = (config: BadgeConfig | null) => void;
+type Listener = (config: BeaconConfig | null) => void;
 
-let _config: BadgeConfig | null = null;
+let _config: BeaconConfig | null = null;
 let _listener: Listener | null = null;
 let _bodyInfo: BodyInfoFn | null = null;
 
 /**
- * Global controller for the dev badge.
+ * Global controller for the dev beacon.
  *
  * @example
- * // Show the badge
- * ExDevBadge.set({ color: '#f59e0b', text: 'DEV' });
+ * // Show the beacon
+ * ExEnvBeacon.set({ color: '#f59e0b', text: 'DEV' });
  *
  * // Custom modal content
- * ExDevBadge.bodyInfo = (color, text) => (
+ * ExEnvBeacon.bodyInfo = (color, text) => (
  *   <Text style={{ color }}>Running in {text}</Text>
  * );
  *
- * // Hide the badge
- * ExDevBadge.clear();
+ * // Hide the beacon
+ * ExEnvBeacon.clear();
  */
-export const ExDevBadge = {
+export const ExEnvBeacon = {
   /**
-   * Configure and show the badge.
+   * Configure and show the beacon.
    * Call this once at app startup (e.g. in App.tsx before the render).
    */
-  set(config: BadgeConfig): void {
+  set(config: BeaconConfig): void {
     _config = config;
     _listener?.(config);
   },
 
-  /** Hide the badge and reset config. */
+  /** Hide the beacon and reset config. */
   clear(): void {
     _config = null;
     _listener?.(null);
@@ -48,7 +48,7 @@ export const ExDevBadge = {
     _bodyInfo = fn;
   },
 
-  // ── Internal — used by DevBadge component ─────────────────────────────────
+  // ── Internal — used by EnvBeacon component ─────────────────────────────────
 
   /** @internal */
   _subscribe(fn: Listener): void {

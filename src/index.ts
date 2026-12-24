@@ -1,3 +1,3 @@
-export { DevBadge } from './DevBadge';
-export { ExDevBadge } from './badge';
-export type { BadgeConfig, BadgePosition, BodyInfoFn } from './types';
+export { EnvBeacon } from './EnvBeacon';
+export { ExEnvBeacon } from './beacon';
+export type { BeaconConfig, BeaconPosition, BodyInfoFn } from './types';

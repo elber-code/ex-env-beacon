@@ -18,6 +18,8 @@ export interface BadgeConfig {
   text: string;
   /** Where on screen the dot appears. Default: 'top-right' */
   position?: BadgePosition;
+  /** Show pulse animation around the dot. Default: true */
+  pulse?: boolean;
 }
 
 /**

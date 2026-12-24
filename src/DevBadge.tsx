@@ -24,7 +24,7 @@ function positionStyle(position: BadgePosition) {
 
 // ── Pulsing dot ───────────────────────────────────────────────────────────────
 
-function PulseDot({ color }: { color: string }) {
+function PulseDot({ color, pulse }: { color: string; pulse: boolean }) {
   const scale = useRef(new Animated.Value(1)).current;
   const opacity = useRef(new Animated.Value(0.6)).current;
 
@@ -45,11 +45,11 @@ function PulseDot({ color }: { color: string }) {
 
   return (
     <View style={s.dotWrap}>
-      {/* Pulse ring */}
-      <Animated.View
-        style={[s.pulse, { backgroundColor: color, transform: [{ scale }], opacity }]}
-      />
-      {/* Solid dot */}
+      {pulse && (
+        <Animated.View
+          style={[s.pulse, { backgroundColor: color, transform: [{ scale }], opacity }]}
+        />
+      )}
       <View style={[s.dot, { backgroundColor: color }]} />
     </View>
   );
@@ -148,7 +148,7 @@ export function DevBadge() {
         onPress={handlePress}
         hitSlop={12}
       >
-        <PulseDot color={config.color} />
+        <PulseDot color={config.color} pulse={config.pulse ?? true} />
         <Text style={[s.floatingLabel, { color: config.color }]}>{config.text}</Text>
       </Pressable>
 

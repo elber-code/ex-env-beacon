@@ -1,24 +1,31 @@
 {
   "name": "@elberpg/ex-env-beacon",
   "version": "1.0.0",
-  "description": "A pulsing dot that tells you which environment your app is running in. Tap it for details. For Expo and React Native, no native dependencies.",
-  "main": "./src/index.ts",
-  "module": "./src/index.ts",
-  "types": "./src/index.ts",
+  "description": "Shows which environment your app is running in: a dot, a badge or a draggable button with a modal. For Expo and React Native, no native dependencies.",
+  "main": "./lib/index.cjs",
+  "module": "./lib/index.mjs",
+  "types": "./lib/index.d.ts",
   "exports": {
     ".": {
-      "import": "./src/index.ts",
-      "require": "./src/index.ts",
-      "types": "./src/index.ts"
+      "types": "./lib/index.d.ts",
+      "react-native": "./src/index.ts",
+      "import": "./lib/index.mjs",
+      "require": "./lib/index.cjs"
     }
   },
   "files": [
     "lib/",
-    "src/"
+    "src/",
+    "README_ES.md",
+    "screenshots/",
+    "LICENSE",
+    "CHANGELOG.md"
   ],
   "scripts": {
     "build": "tsup",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "test": "jest --runInBand",
+    "prepack": "npm run typecheck && npm test && npm run build"
   },
   "keywords": [
     "react-native",
@@ -44,11 +51,23 @@
     "url": "https://github.com/elber-code/ex-env-beacon/issues"
   },
   "peerDependencies": {
-    "react": "*",
+    "react": ">=18",
     "react-native": "*"
   },
   "devDependencies": {
-    "tsup": "^8.5.1",
-    "typescript": "^5.0.0"
+    "@react-native/babel-preset": "0.88.0",
+    "@react-native/jest-preset": "0.88.0",
+    "@testing-library/react-native": "^14.1.0",
+    "@types/react": "^19.3.0",
+    "jest": "^30.5.2",
+    "react": "19.3.1",
+    "react-native": "0.88.0",
+    "test-renderer": "^1.0.0",
+    "tsup": "^9.0.0",
+    "typescript": "^6.0.3"
+  },
+  "react-native": "./src/index.ts",
+  "publishConfig": {
+    "access": "public"
   }
 }

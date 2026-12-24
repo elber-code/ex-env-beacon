@@ -1,3 +1,11 @@
 export { EnvBeacon } from './EnvBeacon';
 export { ExEnvBeacon } from './beacon';
-export type { BeaconConfig, BeaconPosition, BodyInfoFn } from './types';
+
+export type {
+  EnvBeaconProps,
+  BeaconConfig,
+  BeaconVariant,
+  BeaconPosition,
+  BeaconColor,
+  BeaconIconProps,
+} from './types';

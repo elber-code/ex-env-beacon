@@ -6,10 +6,12 @@ export default defineConfig({
   dts: true,
   outDir: 'lib',
   outExtension({ format }) {
-    return { js: format === 'cjs' ? '.js' : '.mjs' };
+    return { js: format === 'cjs' ? '.cjs' : '.mjs' };
   },
   external: ['react', 'react-native'],
-  jsx: 'preserve',
+  esbuildOptions(options) {
+    options.jsx = 'automatic';
+  },
   sourcemap: true,
   clean: true,
   tsconfig: './tsconfig.json',

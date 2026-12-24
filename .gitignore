@@ -1,0 +1,7 @@
+node_modules/
+lib/
+dist/
+*.js.map
+*.tsbuildinfo
+.DS_Store
+.env
